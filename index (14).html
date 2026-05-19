@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clinique Elkarania - Clinique spécialisée en Ophtalmologie, ORL et Chirurgie Maxillo-Faciale à Chlef, Algérie." />
+  <meta name="keywords" content="clinique, ophtalmologie, ORL, chirurgie maxillo-faciale, Chlef, Algérie" />
+  <title>Clinique Elkarania | Ophtalmologie · ORL · Chirurgie Maxillo-Faciale</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS VARIABLES & RESET
+    ============================================= */
+    :root {
+      --black:        #121212;
+      --white:        #FFFFFF;
+      --gray-light:   #F5F5F5;
+      --gray-mid:     #9E9E9E;
+      --gray-dark:    #2A2A2A;
+      --green:        #4CAF50;
+      --green-dark:   #388E3C;
+      --green-glow:   rgba(76,175,80,0.25);
+      --orange:       #FFA726;
+      --purple:       #BA68C8;
+      --blue:         #42A5F5;
+      --coral:        #E57373;
+      --gold:         #C9A84C;
+      --gold-light:   #E8C96A;
+      --gold-glow:    rgba(201,168,76,0.3);
+      --font-fr:      'Poppins', sans-serif;
+      --font-ar:      'Cairo', sans-serif;
+      --transition:   0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --shadow-sm:    0 2px 12px rgba(0,0,0,0.08);
+      --shadow-md:    0 8px 32px rgba(0,0,0,0.12);
+      --shadow-lg:    0 20px 60px rgba(0,0,0,0.18);
+      --shadow-xl:    0 32px 80px rgba(0,0,0,0.25);
+      --radius-sm:    8px;
+      --radius-md:    16px;
+      --radius-lg:    24px;
+      --radius-xl:    40px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-fr);
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body.lang-ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul, ol { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* =============================================
+       PAGE LOADER
+    ============================================= */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #page-loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-family: var(--font-fr);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+    .loader-logo span { color: var(--green); }
+    .loader-logo small {
+      display: block;
+      font-size: 0.5em;
+      font-weight: 300;
+      color: var(--gray-mid);
+      letter-spacing: 0.12em;
+      margin-top: 4px;
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 2px;
+      background: var(--gray-dark);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: 2px;
+      animation: loadFill 2s ease forwards;
+    }
+    @keyframes loadFill {
+      0%   { width: 0%; }
+      60%  { width: 80%; }
+      100% { width: 100%; }
+    }
+
+    /* =============================================
+       PARTICLES CANVAS
+    ============================================= */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* =============================================
+       SCROLLBAR
+    ============================================= */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(18,18,18,0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 14px 5%;
+      box-shadow: 0 2px 30px rgba(0,0,0,0.4);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -1px;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px var(--green-glow);
+    }
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .nav-logo-text strong {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo-text small {
+      font-size: 0.6rem;
+      font-weight: 300;
+      color: var(--gray-mid);
+      letter-spacing: 0.06em;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-link {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .nav-link:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.06);
+    }
+    .nav-link.active { color: var(--green); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      padding: 5px 10px;
+      border-radius: 16px;
+      transition: all var(--transition);
+      letter-spacing: 0.04em;
+    }
+    .lang-btn.active {
+      background: var(--green);
+      color: var(--white);
+    }
+    .lang-btn:hover:not(.active) { color: var(--white); }
+
+    .btn-rdv {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--black);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      padding: 10px 20px;
+      border-radius: 50px;
+      letter-spacing: 0.03em;
+      transition: all var(--transition);
+      white-space: nowrap;
+      box-shadow: 0 4px 16px var(--gold-glow);
+    }
+    .btn-rdv:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--gold-glow);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18,18,18,0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .mobile-nav.open { opacity: 1; }
+    .mobile-nav .nav-link {
+      font-size: 1.3rem;
+      font-weight: 600;
+      padding: 14px 30px;
+      color: rgba(255,255,255,0.7);
+    }
+    .mobile-nav .nav-link:hover { color: var(--green); }
+    .mobile-nav .btn-rdv {
+      margin-top: 20px;
+      padding: 14px 36px;
+      font-size: 0.95rem;
+    }
+    .mobile-nav .lang-switcher {
+      margin-top: 10px;
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://res.cloudinary.com/dbh0mkfhe/image/upload/v1778306962/Screenshot_2026-05-09_070820_oy5h3u.png') center/cover no-repeat;
+      opacity: 0.65;
+      transform: scale(1.05);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      0%   { transform: scale(1.05); }
+      100% { transform: scale(1.12); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(18,18,18,0.96) 0%, rgba(18,18,18,0.75) 60%, rgba(76,175,80,0.08) 100%);
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 120px 5% 80px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(76,175,80,0.12);
+      border: 1px solid rgba(76,175,80,0.3);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+      backdrop-filter: blur(8px);
+      animation: fadeInDown 0.8s ease forwards;
+      opacity: 0;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.9s 0.2s ease forwards;
+      opacity: 0;
+    }
+    .hero-title .accent { color: var(--green); }
+    .hero-title .gold-text { color: var(--gold-light); }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      max-width: 620px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+      animation: fadeInUp 0.9s 0.35s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.9s 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 14px 30px;
+      border-radius: 50px;
+      transition: all var(--transition);
+      box-shadow: 0 6px 24px var(--green-glow);
+      letter-spacing: 0.03em;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px var(--green-glow);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 14px 30px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all var(--transition);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.4);
+      transform: translateY(-3px);
+    }
+    @media (max-width:768px){
+
+  .hero-content{
+    padding-bottom: 220px;
+  }
+
+  .hero-stats{
+    bottom: 40px;
+  }
+
+}
+
+    /* Floating stats */
+    .hero-stats {
+      position: absolute;
+      bottom: 20px;
+      left: 0; right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 0 5%;
+      z-index: 2;
+      animation: fadeInUp 0.9s 0.7s ease forwards;
+      opacity: 0;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      padding: 18px 28px;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .stat-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+      border-color: var(--green);
+      box-shadow: 0 0 20px var(--green-glow);
+    }
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-number .green { color: var(--green); }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Scroll arrow */
+    .scroll-arrow {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      animation: bounce 2s ease-in-out infinite;
+      opacity: 0.5;
+    }
+    .scroll-arrow svg { width: 24px; height: 24px; stroke: var(--white); }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================================
+       SECTION COMMONS
+    ============================================= */
+    section { position: relative; z-index: 1; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-title.white { color: var(--white); }
+    .section-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--gray-mid);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    .section-desc.white { color: rgba(255,255,255,0.55); }
+
+    .separator {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: 3px;
+      margin: 16px auto 0;
+    }
+    .separator.left { margin-left: 0; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left  { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right { opacity: 0; transform: translateX(40px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* =============================================
+       ABOUT SECTION
+    ============================================= */
+    #about {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-images {
+      position: relative;
+      height: 540px;
+    }
+    .about-img-main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 75%;
+      height: 75%;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 55%;
+      height: 55%;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      border: 4px solid var(--white);
+    }
+    .about-badge-float {
+      position: absolute;
+      top: 50%;
+      right: -20px;
+      transform: translateY(-50%);
+      background: var(--green);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 12px 40px var(--green-glow);
+      z-index: 2;
+    }
+    .about-badge-float strong { font-size: 2rem; font-weight: 800; display: block; }
+    .about-badge-float span  { font-size: 0.7rem; font-weight: 400; opacity: 0.85; }
+
+    .about-tag { color: var(--green); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 12px; }
+    .about-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .about-text {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .about-feature-icon {
+      width: 36px; height: 36px;
+      background: rgba(76,175,80,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .about-feature-text strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 2px;
+    }
+    .about-feature-text span {
+      font-size: 0.75rem;
+      color: var(--gray-mid);
+    }
+
+    .quote-block {
+      background: linear-gradient(135deg, rgba(76,175,80,0.06), rgba(201,168,76,0.06));
+      border-left: 4px solid var(--green);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 20px 24px;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--black);
+      font-weight: 500;
+      line-height: 1.6;
+    }
+    body.lang-ar .quote-block {
+      border-left: none;
+      border-right: 4px solid var(--green);
+      border-radius: var(--radius-md) 0 0 var(--radius-md);
+    }
+
+    /* =============================================
+       SPECIALTIES SECTION
+    ============================================= */
+    #services {
+      padding: 100px 0;
+      background: var(--gray-light);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 48px 32px 36px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(76,175,80,0.04), rgba(201,168,76,0.04));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:nth-child(1):hover { border-color: var(--blue); }
+    .service-card:nth-child(2):hover { border-color: var(--orange); }
+    .service-card:nth-child(3):hover { border-color: var(--purple); }
+
+    .service-icon {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 24px;
+      transition: all var(--transition);
+    }
+    .service-card:nth-child(1) .service-icon { background: rgba(66,165,245,0.12); }
+    .service-card:nth-child(2) .service-icon { background: rgba(255,167,38,0.12); }
+    .service-card:nth-child(3) .service-icon { background: rgba(186,104,200,0.12); }
+    .service-card:hover .service-icon { transform: scale(1.1) rotate(5deg); }
+
+    .service-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--gray-mid);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.04em;
+      transition: gap var(--transition);
+    }
+    .service-card:hover .service-link { gap: 10px; }
+
+    /* Service Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition);
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      transform: scale(0.9);
+      transition: transform var(--transition);
+      position: relative;
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      width: 36px; height: 36px;
+      background: var(--gray-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--black);
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    body.lang-ar .modal-close { right: auto; left: 24px; }
+    .modal-close:hover { background: var(--black); color: var(--white); }
+    .modal-icon { font-size: 3rem; margin-bottom: 16px; }
+    .modal-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+    .modal-subtitle {
+      font-size: 0.85rem;
+      color: var(--green);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .modal-body {
+      font-size: 0.92rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .modal-list { display: flex; flex-direction: column; gap: 8px; }
+    .modal-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--black);
+      font-weight: 400;
+    }
+    .modal-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .modal-btn {
+      display: inline-block;
+      margin-top: 28px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 50px;
+      transition: all var(--transition);
+      box-shadow: 0 6px 20px var(--green-glow);
+    }
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--green-glow);
+    }
+
+    /* =============================================
+       TECHNOLOGY SECTION
+    ============================================= */
+    #technologie {
+      padding: 100px 0;
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .tech-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .tech-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid transparent;
+      background: linear-gradient(135deg, var(--green), var(--gold)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .tech-card:hover {
+      background: rgba(255,255,255,0.07);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .tech-card:hover::after { opacity: 1; }
+    .tech-card-icon { font-size: 2.8rem; margin-bottom: 20px; }
+    .tech-card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .tech-card-desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+    .tech-card-num {
+      position: absolute;
+      top: 24px; right: 28px;
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Counters */
+    .tech-counters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      margin-top: 60px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .tech-counter {
+      background: rgba(255,255,255,0.03);
+      padding: 36px 20px;
+      text-align: center;
+      transition: background var(--transition);
+    }
+    .tech-counter:hover { background: rgba(76,175,80,0.08); }
+    .counter-num {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .counter-num .green { color: var(--green); }
+    .counter-label {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.06em;
+    }
+
+    /* =============================================
+       DOCTORS SECTION
+    ============================================= */
+    #medecins {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .doctors-filters {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray-mid);
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: 2px solid transparent;
+      background: var(--gray-light);
+      transition: all var(--transition);
+      letter-spacing: 0.04em;
+    }
+    .filter-btn:hover { border-color: var(--green); color: var(--green); }
+    .filter-btn.active {
+      background: var(--green);
+      color: var(--white);
+      border-color: var(--green);
+      box-shadow: 0 4px 16px var(--green-glow);
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .doctor-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: all var(--transition);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .doctor-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+    }
+    .doctor-card.hidden { display: none; }
+
+    .doctor-img-wrap {
+      position: relative;
+      padding-top: 70%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+    }
+    .doctor-img-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition);
+    }
+    .doctor-card:hover .doctor-img-wrap img { transform: scale(1.05); }
+    .doctor-specialty-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 50px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    body.lang-ar .doctor-specialty-badge { left: auto; right: 16px; }
+
+    .doctor-info { padding: 24px; }
+    .doctor-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+    .doctor-role {
+      font-size: 0.78rem;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .doctor-exp {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--gray-mid);
+      margin-bottom: 12px;
+    }
+    .doctor-desc {
+      font-size: 0.82rem;
+      color: #777;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 48px;
+    }
+    .load-more-btn {
+      background: transparent;
+      color: var(--black);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 14px 36px;
+      border-radius: 50px;
+      border: 2px solid var(--black);
+      transition: all var(--transition);
+      letter-spacing: 0.04em;
+    }
+    .load-more-btn:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* =============================================
+       PARTNERS / CONVENTIONS
+    ============================================= */
+    #partenaires {
+      padding: 100px 0;
+      background: var(--gray-light);
+      overflow: hidden;
+    }
+
+    .partners-track-wrap {
+      overflow: hidden;
+      margin-top: 48px;
+      position: relative;
+    }
+    .partners-track-wrap::before,
+    .partners-track-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 120px;
+      z-index: 2;
+    }
+    .partners-track-wrap::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--gray-light), transparent);
+    }
+    .partners-track-wrap::after {
+      right: 0;
+      background: linear-gradient(-90deg, var(--gray-light), transparent);
+    }
+
+    .partners-track {
+      display: flex;
+      gap: 24px;
+      animation: scroll-partners 28s linear infinite;
+      width: max-content;
+    }
+    .partners-track:hover { animation-play-state: paused; }
+
+    @keyframes scroll-partners {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .partner-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px 36px;
+      min-width: 180px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      border: 1px solid rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .partner-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+      border-color: var(--green);
+    }
+    .partner-icon { font-size: 2.2rem; }
+    .partner-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--black);
+      letter-spacing: 0.04em;
+    }
+    .partner-type {
+      font-size: 0.65rem;
+      color: var(--gray-mid);
+      font-weight: 300;
+    }
+
+    /* =============================================
+       REVIEWS SECTION
+    ============================================= */
+    #avis {
+      padding: 100px 0;
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    .reviews-carousel {
+      position: relative;
+      margin-top: 64px;
+      overflow: hidden;
+    }
+    .reviews-track{
+  display:flex;
+  gap:24px;
+  width:100%;
+}
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      min-width: calc(33.333% - 16px);
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+    .review-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: var(--green);
+    }
+    .review-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+    .star { color: var(--gold); }
+    .review-text {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+    .review-patient {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .review-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.15);
+    }
+    .review-avatar-placeholder {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .review-date {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 2px;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .carousel-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+    .carousel-btn:hover {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .carousel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .carousel-dot.active {
+      background: var(--green);
+      width: 24px;
+      border-radius: 4px;
+    }
+    
+    @media (max-width:768px){
+
+  .review-card{
+    min-width:100% !important;
+    width:100%;
+    box-sizing:border-box;
+  }
+
+}
+
+    /* =============================================
+       FAQ SECTION
+    ============================================= */
+    #faq {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+    .faq-item.open {
+      border-color: var(--green);
+      box-shadow: 0 4px 24px var(--green-glow);
+    }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 28px;
+      cursor: pointer;
+      gap: 16px;
+    }
+    .faq-question-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.4;
+    }
+    .faq-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--gray-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+    .faq-item.open .faq-icon {
+      background: var(--green);
+      color: var(--white);
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), padding 0.3s ease;
+      padding: 0 28px;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 400px;
+      padding: 0 28px 22px;
+    }
+    .faq-answer p {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    #contact {
+      padding: 100px 0;
+      background: var(--gray-light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      border: 1px solid transparent;
+      text-decoration: none;
+      display: block;
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .contact-card.phone:hover  { border-color: var(--green); }
+    .contact-card.whatsapp:hover { border-color: #25D366; }
+    .contact-card.email:hover  { border-color: var(--blue); }
+    .contact-card.hours:hover  { border-color: var(--gold); }
+    .contact-card.address { grid-column: span 2; }
+
+    .contact-card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .contact-card-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gray-mid);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .contact-card-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.5;
+    }
+
+    .hours-list { margin-top: 8px; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #555;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      gap: 8px;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row .day { font-weight: 500; flex-shrink: 0; }
+    .hours-row .time { color: var(--green); font-weight: 600; text-align: right; }
+
+    .contact-map {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      height: 100%;
+      min-height: 480px;
+    }
+    .contact-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      min-height: 480px;
+      display: block;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    #footer {
+      background: #0a0a0a;
+      padding: 80px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-brand { }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .footer-logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .footer-logo-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-logo-sub {
+      font-size: 0.6rem;
+      color: var(--gray-mid);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+    }
+    .footer-brand-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all var(--transition);
+      color: rgba(255,255,255,0.5);
+    }
+    .social-btn:hover {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .footer-col-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-link {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      font-weight: 300;
+      transition: color var(--transition);
+    }
+    .footer-link:hover { color: var(--gold); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .footer-contact-item span:first-child { font-size: 1rem; margin-top: 1px; }
+    .footer-contact-item a,
+    .footer-contact-item p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      font-weight: 300;
+      line-height: 1.5;
+      transition: color var(--transition);
+    }
+    .footer-contact-item a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+      font-weight: 300;
+    }
+    .footer-copy span { color: var(--green); }
+
+    /* =============================================
+       FLOATING BUTTONS
+    ============================================= */
+    .floating-btns {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 500;
+    }
+    body.lang-ar .floating-btns { right: auto; left: 30px; }
+
+    .float-btn {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: var(--shadow-lg);
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .float-btn:hover { transform: translateY(-4px) scale(1.08); }
+
+    .float-whatsapp {
+      background: #25D366;
+      color: var(--white);
+    }
+    .float-phone {
+      background: var(--green);
+      color: var(--white);
+    }
+    .float-top {
+      background: rgba(18,18,18,0.9);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.1);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition), visibility var(--transition), transform var(--transition);
+    }
+    .float-top.show { opacity: 1; visibility: visible; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-images { height: 400px; }
+      .about-badge-float { right: 20px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .tech-grid { grid-template-columns: 1fr 1fr; }
+      .tech-counters { grid-template-columns: repeat(2, 1fr); }
+      .doctors-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-map { min-height: 360px; }
+      .review-card { min-width: calc(50% - 12px); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-center { display: none; }
+      .nav-right .btn-rdv { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: flex; }
+
+      .hero-stats { bottom: 30px; gap: 10px; }
+      .stat-card { padding: 12px 18px; }
+      .stat-number { font-size: 1.4rem; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .tech-grid { grid-template-columns: 1fr; }
+      .tech-counters { grid-template-columns: repeat(2, 1fr); }
+      .doctors-grid { grid-template-columns: 1fr; }
+      .contact-cards { grid-template-columns: 1fr; }
+      .contact-card.address { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .about-images { height: 320px; }
+      .about-badge-float { right: 8px; padding: 14px; }
+      .about-features { grid-template-columns: 1fr; }
+      .review-card { min-width: 100%; }
+      .modal { padding: 32px 24px; }
+      .floating-btns { bottom: 20px; right: 20px; }
+      body.lang-ar .floating-btns { right: auto; left: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .hero-stats { flex-direction: column; align-items: center; }
+      .stat-card { width: 100%; max-width: 220px; }
+    }
+
+    /* =============================================
+       ARABIC RTL ADJUSTMENTS
+    ============================================= */
+    body.lang-ar .separator.left { margin-right: 0; margin-left: auto; }
+    body.lang-ar .about-features { direction: rtl; }
+    body.lang-ar .footer-links { direction: rtl; }
+    body.lang-ar .footer-contact-item { flex-direction: row-reverse; }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .d-none { display: none !important; }
+    .text-green { color: var(--green); }
+    .text-gold { color: var(--gold); }
+
+    /* Glow hover cursor effect */
+    .glow-hover {
+      position: relative;
+      overflow: hidden;
+    }
+    .glow-hover::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(76,175,80,0.12), transparent);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .glow-hover:hover::before { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- =================== PAGE LOADER =================== -->
+<div id="page-loader" role="status" aria-label="Chargement">
+  <div class="loader-logo">
+    Clinique <span>Elkarania</span>
+    <small>Ophtalmologie · ORL · Chirurgie Maxillo-Faciale</small>
+  </div>
+  <div class="loader-bar">
+    <div class="loader-bar-fill"></div>
+  </div>
+</div>
+
+<!-- =================== PARTICLES =================== -->
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+<!-- =================== NAVBAR =================== -->
+<nav id="navbar" role="navigation" aria-label="Navigation principale">
+  <a href="#hero" class="nav-logo" aria-label="Clinique Elkarania - Accueil">
+    <div class="nav-logo-icon" aria-hidden="true"><img src="https://res.cloudinary.com/dbh0mkfhe/image/upload/v1778306995/460880049_122110887524510303_5382874652189547755_n_vsaplx.jpg" alt="Clinique Elkarania" /></div>
+    <div class="nav-logo-text">
+      <strong>Clinique Elkarania</strong>
+      <small data-fr="Ophtalmologie · ORL · CMF" data-ar="طب العيون · أنف أذن · جراحة الوجه">Ophtalmologie · ORL · CMF</small>
+    </div>
+  </a>
+
+  <div class="nav-center" role="list">
+    <a href="#accueil" class="nav-link" role="listitem" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+    <a href="#about" class="nav-link" role="listitem" data-fr="À propos" data-ar="حول العيادة">À propos</a>
+    <a href="#services" class="nav-link" role="listitem" data-fr="Services" data-ar="الخدمات">Services</a>
+    <a href="#medecins" class="nav-link" role="listitem" data-fr="Médecins" data-ar="الأطباء">Médecins</a>
+    <a href="#partenaires" class="nav-link" role="listitem" data-fr="Partenaires" data-ar="الشركاء">Partenaires</a>
+    <a href="#faq" class="nav-link" role="listitem" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+    <a href="#contact" class="nav-link" role="listitem" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
+  </div>
+
+  <div class="nav-right">
+    <div class="lang-switcher" role="group" aria-label="Langue">
+      <button class="lang-btn active" data-lang="fr" aria-pressed="true">FR</button>
+      <button class="lang-btn" data-lang="ar" aria-pressed="false">AR</button>
+    </div>
+    <a href="#contact" class="btn-rdv" data-fr="Prendre Rendez-vous" data-ar="حجز موعد">Prendre Rendez-vous</a>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true" role="dialog">
+  <a href="#accueil" class="nav-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+  <a href="#about" class="nav-link" data-fr="À propos" data-ar="حول العيادة">À propos</a>
+  <a href="#services" class="nav-link" data-fr="Services" data-ar="الخدمات">Services</a>
+  <a href="#medecins" class="nav-link" data-fr="Médecins" data-ar="الأطباء">Médecins</a>
+  <a href="#partenaires" class="nav-link" data-fr="Partenaires" data-ar="الشركاء">Partenaires</a>
+  <a href="#faq" class="nav-link" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+  <a href="#contact" class="nav-link" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
+  <a href="#contact" class="btn-rdv" data-fr="Prendre Rendez-vous" data-ar="حجز موعد">Prendre Rendez-vous</a>
+  <div class="lang-switcher">
+    <button class="lang-btn active" data-lang="fr">FR</button>
+    <button class="lang-btn" data-lang="ar">AR</button>
+  </div>
+</div>
+
+<!-- =================== HERO =================== -->
+<section id="accueil" style="position:relative;">
+  <div id="hero" aria-label="Section d'accueil">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge" data-fr="✦ Excellence Médicale à Chlef" data-ar="✦ التميز الطبي في الشلف">✦ Excellence Médicale à Chlef</div>
+
+      <h1 class="hero-title">
+        <span data-fr='<span class="accent">Précision</span> Chirurgicale<br>&amp; <span class="gold-text">Excellence</span> Médicale' data-ar='<span class="accent">دقة</span> جراحية<br>و<span class="gold-text">تميز</span> طبي'><span class="accent">Précision</span> Chirurgicale<br>&amp; <span class="gold-text">Excellence</span> Médicale</span>
+      </h1>
+
+      <p class="hero-subtitle" data-fr="Clinique spécialisée en ophtalmologie, ORL et chirurgie maxillo-faciale à Chlef. Des soins d'excellence pour chaque patient." data-ar="عيادة متخصصة في طب العيون والأنف والأذن والحنجرة وجراحة الوجه والفكين بالشلف. رعاية متميزة لكل مريض.">
+        Clinique spécialisée en ophtalmologie, ORL et chirurgie maxillo-faciale à Chlef. Des soins d'excellence pour chaque patient.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary" data-fr="🗓 Prendre Rendez-vous" data-ar="🗓 حجز موعد">🗓 Prendre Rendez-vous</a>
+        <a href="#contact" class="btn-outline" data-fr="📞 Nous Contacter" data-ar="📞 تواصل معنا">📞 Nous Contacter</a>
+      </div>
+    </div>
+
+    <div class="hero-stats" aria-label="Statistiques">
+      <div class="stat-card reveal">
+        <div class="stat-number"><span class="counter green" data-target="5000">0</span><span class="green">+</span></div>
+        <div class="stat-label" data-fr="Patients traités" data-ar="مرضى تمت معالجتهم">Patients traités</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:.1s">
+        <div class="stat-number"><span class="counter" data-target="15">0</span><span class="green">+</span></div>
+        <div class="stat-label" data-fr="Années d'expérience" data-ar="سنوات من الخبرة">Années d'expérience</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:.2s">
+        <div class="stat-number"><span class="counter" data-target="3">0</span></div>
+        <div class="stat-label" data-fr="Spécialités médicales" data-ar="تخصصات طبية">Spécialités médicales</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:.3s">
+        <div class="stat-number"><span class="counter" data-target="98">0</span><span class="green">%</span></div>
+        <div class="stat-label" data-fr="Satisfaction patients" data-ar="رضا المرضى">Satisfaction patients</div>
+      </div>
+    </div>
+
+    <div class="scroll-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- =================== ABOUT =================== -->
+<section id="about" aria-labelledby="about-title">
+  <div style="padding: 100px 0; background: var(--white);">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal-left">
+          <div class="about-images">
+            <img class="about-img-main"
+              src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80"
+              alt="Bloc opératoire moderne de la Clinique Elkarania" loading="lazy" />
+            <img class="about-img-accent"
+              src="https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?w=600&q=80"
+              alt="Équipement médical de haute technologie" loading="lazy" />
+            <div class="about-badge-float">
+              <strong>100%</strong>
+              <span data-fr="Certifiée" data-ar="معتمدة">Certifiée</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <p class="about-tag" data-fr="À propos de nous" data-ar="من نحن">À propos de nous</p>
+          <h2 id="about-title" class="about-title" data-fr="Une clinique d'excellence<br>au cœur de Chlef" data-ar="عيادة متميزة<br>في قلب الشلف">Une clinique d'excellence<br>au cœur de Chlef</h2>
+
+          <p class="about-text" data-fr="La Clinique Elkarania est un établissement médical privé de référence à Chlef, spécialisé en ophtalmologie, ORL et chirurgie maxillo-faciale. Fondée sur des valeurs d'excellence, d'éthique et d'humanisme, notre clinique offre à chaque patient une prise en charge personnalisée et des soins de niveau international." data-ar="عيادة الكرانية هي مؤسسة طبية خاصة مرجعية في الشلف، متخصصة في طب العيون والأنف والأذن والحنجرة وجراحة الوجه والفكين. مبنية على قيم التميز والأخلاق والإنسانية، تقدم عيادتنا لكل مريض رعاية شخصية وعلاجاً بمستوى دولي.">
+            La Clinique Elkarania est un établissement médical privé de référence à Chlef, spécialisé en ophtalmologie, ORL et chirurgie maxillo-faciale. Fondée sur des valeurs d'excellence, d'éthique et d'humanisme, notre clinique offre à chaque patient une prise en charge personnalisée et des soins de niveau international.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon" aria-hidden="true">🔬</div>
+              <div class="about-feature-text">
+                <strong data-fr="Technologies avancées" data-ar="تقنيات متقدمة">Technologies avancées</strong>
+                <span data-fr="Équipements de dernière génération" data-ar="معدات الجيل الجديد">Équipements de dernière génération</span>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon" aria-hidden="true">👨‍⚕️</div>
+              <div class="about-feature-text">
+                <strong data-fr="Équipe expérimentée" data-ar="فريق متمرس">Équipe expérimentée</strong>
+                <span data-fr="Chirurgiens spécialistes certifiés" data-ar="جراحون متخصصون معتمدون">Chirurgiens spécialistes certifiés</span>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon" aria-hidden="true">🛡️</div>
+              <div class="about-feature-text">
+                <strong data-fr="Normes internationales" data-ar="معايير دولية">Normes internationales</strong>
+                <span data-fr="Protocoles aux standards OMS" data-ar="بروتوكولات بمعايير منظمة الصحة العالمية">Protocoles aux standards OMS</span>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon" aria-hidden="true">💚</div>
+              <div class="about-feature-text">
+                <strong data-fr="Soins personnalisés" data-ar="رعاية شخصية">Soins personnalisés</strong>
+                <span data-fr="Accompagnement patient unique" data-ar="مرافقة مريض مميزة">Accompagnement patient unique</span>
+              </div>
+            </div>
+          </div>
+
+          <blockquote class="quote-block" data-fr='"Nous prenons soin des détails, parce que votre santé mérite l\'excellence."' data-ar='"نحن نهتم بالتفاصيل، لأن صحتك تستحق التميز."'>
+            "Nous prenons soin des détails, parce que votre santé mérite l'excellence."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SERVICES =================== -->
+<section id="services" aria-labelledby="services-title">
+  <div style="padding: 100px 0; background: var(--gray-light);">
+    <div class="container">
+      <header class="section-header reveal">
+        <p class="section-tag" data-fr="Nos Spécialités" data-ar="تخصصاتنا">Nos Spécialités</p>
+        <h2 id="services-title" class="section-title" data-fr="Excellence dans chaque spécialité" data-ar="التميز في كل تخصص">Excellence dans chaque spécialité</h2>
+        <div class="separator"></div>
+        <p class="section-desc" data-fr="Trois spécialités médicales de pointe, une seule mission : votre santé." data-ar="ثلاثة تخصصات طبية متقدمة، مهمة واحدة: صحتك.">Trois spécialités médicales de pointe, une seule mission : votre santé.</p>
+      </header>
+
+      <div class="services-grid">
+        <!-- Ophthalmology -->
+        <article class="service-card glow-hover reveal" onclick="openModal('ophtalmo')" tabindex="0" role="button" aria-label="En savoir plus sur l'Ophtalmologie" onkeypress="if(event.key==='Enter') openModal('ophtalmo')">
+          <div class="service-icon" aria-hidden="true">👁️</div>
+          <h3 class="service-name" data-fr="Ophtalmologie" data-ar="طب العيون">Ophtalmologie</h3>
+          <p class="service-desc" data-fr="Diagnostic et traitement des pathologies oculaires. Chirurgie laser LASIK, cataracte, glaucome et rétine avec les dernières technologies." data-ar="تشخيص وعلاج أمراض العين. جراحة الليزر LASIK، الساد، الجلوكوما والشبكية بأحدث التقنيات.">Diagnostic et traitement des pathologies oculaires. Chirurgie laser LASIK, cataracte, glaucome et rétine avec les dernières technologies.</p>
+          <span class="service-link" data-fr="Voir plus →" data-ar="عرض المزيد →">Voir plus →</span>
+        </article>
+
+        <!-- ENT -->
+        <article class="service-card glow-hover reveal" style="transition-delay:.15s" onclick="openModal('orl')" tabindex="0" role="button" aria-label="En savoir plus sur l'ORL" onkeypress="if(event.key==='Enter') openModal('orl')">
+          <div class="service-icon" aria-hidden="true">👂</div>
+          <h3 class="service-name" data-fr="ORL" data-ar="أنف وأذن وحنجرة">ORL</h3>
+          <p class="service-desc" data-fr="Oto-rhino-laryngologie complète : rhinologie, sinusite, troubles auditifs, amygdales, laryngologie et chirurgie endoscopique." data-ar="أنف وأذن وحنجرة شاملة: أمراض الأنف، التهاب الجيوب الأنفية، اضطرابات السمع، اللوزتين، الحنجرة والجراحة بالمنظار.">Oto-rhino-laryngologie complète : rhinologie, sinusite, troubles auditifs, amygdales, laryngologie et chirurgie endoscopique.</p>
+          <span class="service-link" data-fr="Voir plus →" data-ar="عرض المزيد →">Voir plus →</span>
+        </article>
+
+        <!-- CMF -->
+        <article class="service-card glow-hover reveal" style="transition-delay:.3s" onclick="openModal('cmf')" tabindex="0" role="button" aria-label="En savoir plus sur la Chirurgie Maxillo-Faciale" onkeypress="if(event.key==='Enter') openModal('cmf')">
+          <div class="service-icon" aria-hidden="true">🦷</div>
+          <h3 class="service-name" data-fr="Chirurgie Maxillo-Faciale" data-ar="جراحة الوجه والفكين">Chirurgie Maxillo-Faciale</h3>
+          <p class="service-desc" data-fr="Chirurgie reconstructrice et esthétique du visage, de la mâchoire et des dents. Traumatologie, implantologie et orthognathie." data-ar="جراحة إعادة البناء والتجميل للوجه والفك والأسنان. جراحة الصدمات وزراعة الأسنان والجراحة التقويمية.">Chirurgie reconstructrice et esthétique du visage, de la mâchoire et des dents. Traumatologie, implantologie et orthognathie.</p>
+          <span class="service-link" data-fr="Voir plus →" data-ar="عرض المزيد →">Voir plus →</span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Modals -->
+<div class="modal-overlay" id="modal-ophtalmo" role="dialog" aria-modal="true" aria-labelledby="modal-ophtalmo-title">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('ophtalmo')" aria-label="Fermer">✕</button>
+    <div class="modal-icon">👁️</div>
+    <h3 class="modal-title" id="modal-ophtalmo-title" data-fr="Ophtalmologie" data-ar="طب العيون">Ophtalmologie</h3>
+    <p class="modal-subtitle" data-fr="Spécialité Oculaire" data-ar="تخصص العين">Spécialité Oculaire</p>
+    <p class="modal-body" data-fr="Notre service d'ophtalmologie propose une prise en charge complète des maladies des yeux et de la vision avec des technologies de pointe. Notre équipe de chirurgiens spécialistes maîtrise toutes les techniques chirurgicales modernes pour garantir les meilleurs résultats." data-ar="يقدم قسم طب العيون لدينا رعاية شاملة لأمراض العيون والرؤية بأحدث التقنيات. يتقن فريقنا من الجراحين المتخصصين جميع الأساليب الجراحية الحديثة لضمان أفضل النتائج.">
+      Notre service d'ophtalmologie propose une prise en charge complète des maladies des yeux et de la vision avec des technologies de pointe. Notre équipe de chirurgiens spécialistes maîtrise toutes les techniques chirurgicales modernes pour garantir les meilleurs résultats.
+    </p>
+    <ul class="modal-list" role="list">
+      <li data-fr="Chirurgie LASIK & LASEK (correction de la vue)" data-ar="جراحة LASIK وLASEK (تصحيح النظر)">Chirurgie LASIK & LASEK (correction de la vue)</li>
+      <li data-fr="Chirurgie de la cataracte par phacoémulsification" data-ar="جراحة الساد بالاستحلاب">Chirurgie de la cataracte par phacoémulsification</li>
+      <li data-fr="Traitement du glaucome" data-ar="علاج الجلوكوما">Traitement du glaucome</li>
+      <li data-fr="Chirurgie rétinienne" data-ar="جراحة الشبكية">Chirurgie rétinienne</li>
+      <li data-fr="Bilan ophtalmologique complet" data-ar="فحص شامل للعيون">Bilan ophtalmologique complet</li>
+      <li data-fr="Oculoplastie & chirurgie des paupières" data-ar="الجراحة التجميلية للعيون والجفون">Oculoplastie & chirurgie des paupières</li>
+    </ul>
+    <a href="#contact" class="modal-btn" onclick="closeModal('ophtalmo')" data-fr="Prendre Rendez-vous" data-ar="حجز موعد">Prendre Rendez-vous</a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-orl" role="dialog" aria-modal="true" aria-labelledby="modal-orl-title">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('orl')" aria-label="Fermer">✕</button>
+    <div class="modal-icon">👂</div>
+    <h3 class="modal-title" id="modal-orl-title" data-fr="ORL" data-ar="أنف وأذن وحنجرة">ORL</h3>
+    <p class="modal-subtitle" data-fr="Oto-Rhino-Laryngologie" data-ar="أمراض الأنف والأذن والحنجرة">Oto-Rhino-Laryngologie</p>
+    <p class="modal-body" data-fr="Notre service ORL offre une expertise complète dans le diagnostic et le traitement des maladies de l'oreille, du nez et de la gorge. Nous utilisons les techniques endoscopiques les plus modernes pour des interventions minimalement invasives." data-ar="يقدم قسم الأنف والأذن والحنجرة لدينا خبرة شاملة في تشخيص وعلاج أمراض الأذن والأنف والحلق. نستخدم أحدث التقنيات بالمنظار لعمليات أقل توغلاً.">
+      Notre service ORL offre une expertise complète dans le diagnostic et le traitement des maladies de l'oreille, du nez et de la gorge. Nous utilisons les techniques endoscopiques les plus modernes pour des interventions minimalement invasives.
+    </p>
+    <ul class="modal-list" role="list">
+      <li data-fr="Chirurgie endoscopique des sinus" data-ar="جراحة الجيوب الأنفية بالمنظار">Chirurgie endoscopique des sinus</li>
+      <li data-fr="Traitement des troubles de l'audition" data-ar="علاج اضطرابات السمع">Traitement des troubles de l'audition</li>
+      <li data-fr="Chirurgie des amygdales & végétations" data-ar="جراحة اللوزتين والزوائد الأنفية">Chirurgie des amygdales & végétations</li>
+      <li data-fr="Rhinoplastie fonctionnelle" data-ar="تجميل الأنف الوظيفي">Rhinoplastie fonctionnelle</li>
+      <li data-fr="Traitement de l'apnée du sommeil" data-ar="علاج انقطاع النفس أثناء النوم">Traitement de l'apnée du sommeil</li>
+      <li data-fr="Laryngoscopie & troubles de la voix" data-ar="تنظير الحنجرة واضطرابات الصوت">Laryngoscopie & troubles de la voix</li>
+    </ul>
+    <a href="#contact" class="modal-btn" onclick="closeModal('orl')" data-fr="Prendre Rendez-vous" data-ar="حجز موعد">Prendre Rendez-vous</a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-cmf" role="dialog" aria-modal="true" aria-labelledby="modal-cmf-title">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('cmf')" aria-label="Fermer">✕</button>
+    <div class="modal-icon">🦷</div>
+    <h3 class="modal-title" id="modal-cmf-title" data-fr="Chirurgie Maxillo-Faciale" data-ar="جراحة الوجه والفكين">Chirurgie Maxillo-Faciale</h3>
+    <p class="modal-subtitle" data-fr="Chirurgie & Reconstruction" data-ar="الجراحة وإعادة البناء">Chirurgie & Reconstruction</p>
+    <p class="modal-body" data-fr="Notre service de chirurgie maxillo-faciale prend en charge toutes les pathologies de la face, de la mâchoire et de la cavité buccale. Nos chirurgiens combinent expertise technique et sens esthétique pour des résultats optimaux." data-ar="يتعامل قسم جراحة الوجه والفكين لدينا مع جميع أمراض الوجه والفك وتجويف الفم. يجمع جراحونا الخبرة التقنية والحس الجمالي لتحقيق أفضل النتائج.">
+      Notre service de chirurgie maxillo-faciale prend en charge toutes les pathologies de la face, de la mâchoire et de la cavité buccale. Nos chirurgiens combinent expertise technique et sens esthétique pour des résultats optimaux.
+    </p>
+    <ul class="modal-list" role="list">
+      <li data-fr="Traumatologie faciale & reconstructrice" data-ar="جراحة صدمات الوجه وإعادة البناء">Traumatologie faciale & reconstructrice</li>
+      <li data-fr="Chirurgie orthognathique (correction des mâchoires)" data-ar="الجراحة التقويمية (تصحيح الفكين)">Chirurgie orthognathique (correction des mâchoires)</li>
+      <li data-fr="Implantologie dentaire" data-ar="زراعة الأسنان">Implantologie dentaire</li>
+      <li data-fr="Chirurgie des tumeurs bénignes" data-ar="جراحة الأورام الحميدة">Chirurgie des tumeurs bénignes</li>
+      <li data-fr="Chirurgie esthétique faciale" data-ar="الجراحة التجميلية للوجه">Chirurgie esthétique faciale</li>
+      <li data-fr="Traitement des malformations congénitales" data-ar="علاج التشوهات الخلقية">Traitement des malformations congénitales</li>
+    </ul>
+    <a href="#contact" class="modal-btn" onclick="closeModal('cmf')" data-fr="Prendre Rendez-vous" data-ar="حجز موعد">Prendre Rendez-vous</a>
+  </div>
+</div>
+
+<!-- =================== TECHNOLOGY =================== -->
+<section id="technologie" aria-labelledby="tech-title">
+  <div class="container">
+    <header class="section-header reveal">
+      <p class="section-tag" style="color:var(--green)" data-fr="Innovation" data-ar="الابتكار">Innovation</p>
+      <h2 id="tech-title" class="section-title white" data-fr="Technologie de Pointe" data-ar="تقنية متقدمة">Technologie de Pointe</h2>
+      <div class="separator"></div>
+      <p class="section-desc white" data-fr="Nous investissons continuellement dans les technologies médicales les plus avancées pour vous offrir les meilleurs soins." data-ar="نستثمر باستمرار في أحدث التقنيات الطبية لتقديم أفضل رعاية لك.">Nous investissons continuellement dans les technologies médicales les plus avancées pour vous offrir les meilleurs soins.</p>
+    </header>
+
+    <div class="tech-grid">
+      <div class="tech-card reveal" style="transition-delay:.05s">
+        <div class="tech-card-num" aria-hidden="true">01</div>
+        <div class="tech-card-icon" aria-hidden="true">⚡</div>
+        <h3 class="tech-card-title" data-fr="Chirurgie Laser" data-ar="الجراحة بالليزر">Chirurgie Laser</h3>
+        <p class="tech-card-desc" data-fr="Systèmes laser excimer de dernière génération pour correction visuelle précise LASIK/LASEK. Résultats immédiate, convalescence rapide." data-ar="أنظمة الليزر الإكسيمري من الجيل الأخير لتصحيح الرؤية بدقة LASIK/LASEK. نتائج فورية، تعافٍ سريع.">Systèmes laser excimer de dernière génération pour correction visuelle précise LASIK/LASEK. Résultats immédiate, convalescence rapide.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay:.1s">
+        <div class="tech-card-num" aria-hidden="true">02</div>
+        <div class="tech-card-icon" aria-hidden="true">🔭</div>
+        <h3 class="tech-card-title" data-fr="Microchirurgie" data-ar="الجراحة الدقيقة">Microchirurgie</h3>
+        <p class="tech-card-desc" data-fr="Microscopes opératoires haute définition permettant des interventions de précision nanométrique. Idéal pour ophtalmologie et neurochirurgie." data-ar="مجاهر جراحية عالية الدقة تتيح تدخلات بدقة نانومترية. مثالية لطب العيون وجراحة الأعصاب.">Microscopes opératoires haute définition permettant des interventions de précision nanométrique. Idéal pour ophtalmologie et neurochirurgie.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay:.15s">
+        <div class="tech-card-num" aria-hidden="true">03</div>
+        <div class="tech-card-icon" aria-hidden="true">🖥️</div>
+        <h3 class="tech-card-title" data-fr="Diagnostic Numérique" data-ar="التشخيص الرقمي">Diagnostic Numérique</h3>
+        <p class="tech-card-desc" data-fr="Imagerie médicale 3D, OCT rétinien, audiométrie digitale et endoscopie haute définition pour un diagnostic précis et rapide." data-ar="تصوير طبي ثلاثي الأبعاد، OCT للشبكية، قياس سمع رقمي وتنظير عالي الدقة لتشخيص دقيق وسريع.">Imagerie médicale 3D, OCT rétinien, audiométrie digitale et endoscopie haute définition pour un diagnostic précis et rapide.</p>
+      </div>
+      <div class="tech-card reveal" style="transition-delay:.2s">
+        <div class="tech-card-num" aria-hidden="true">04</div>
+        <div class="tech-card-icon" aria-hidden="true">🏥</div>
+        <h3 class="tech-card-title" data-fr="Blocs Opératoires Modernes" data-ar="غرف عمليات حديثة">Blocs Opératoires Modernes</h3>
+        <p class="tech-card-desc" data-fr="Salles d'opération équipées selon les normes internationales avec système HEPA, lampes LED chirurgicales et monitoring avancé." data-ar="غرف عمليات مجهزة وفق المعايير الدولية مع نظام HEPA، مصابيح LED جراحية ومراقبة متقدمة.">Salles d'opération équipées selon les normes internationales avec système HEPA, lampes LED chirurgicales et monitoring avancé.</p>
+      </div>
+    </div>
+
+    <div class="tech-counters reveal" style="transition-delay:.3s">
+      <div class="tech-counter">
+        <div class="counter-num"><span class="counter green" data-target="1200">0</span><span class="green">+</span></div>
+        <div class="counter-label" data-fr="Chirurgies/an" data-ar="عملية/سنة">Chirurgies/an</div>
+      </div>
+      <div class="tech-counter">
+        <div class="counter-num"><span class="counter green" data-target="8">0</span></div>
+        <div class="counter-label" data-fr="Équipements laser" data-ar="أجهزة ليزر">Équipements laser</div>
+      </div>
+      <div class="tech-counter">
+        <div class="counter-num"><span class="counter green" data-target="4">0</span></div>
+        <div class="counter-label" data-fr="Blocs opératoires" data-ar="غرف عمليات">Blocs opératoires</div>
+      </div>
+      <div class="tech-counter">
+        <div class="counter-num"><span class="counter green" data-target="24">0</span><span class="green">/7</span></div>
+        <div class="counter-label" data-fr="Disponibilité urgences" data-ar="الطوارئ متاحة">Disponibilité urgences</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== DOCTORS =================== -->
+<section id="medecins" aria-labelledby="doctors-title">
+  <div style="padding: 100px 0; background: var(--white);">
+    <div class="container">
+      <header class="section-header reveal">
+        <p class="section-tag" data-fr="Notre Équipe" data-ar="فريقنا">Notre Équipe</p>
+        <h2 id="doctors-title" class="section-title" data-fr="Nos Médecins Spécialistes" data-ar="أطباؤنا المتخصصون">Nos Médecins Spécialistes</h2>
+        <div class="separator"></div>
+        <p class="section-desc" data-fr="Une équipe pluridisciplinaire de chirurgiens et spécialistes hautement qualifiés." data-ar="فريق متعدد التخصصات من الجراحين والمتخصصين ذوي الكفاءة العالية.">Une équipe pluridisciplinaire de chirurgiens et spécialistes hautement qualifiés.</p>
+      </header>
+
+      <div class="doctors-filters" role="group" aria-label="Filtrer par spécialité">
+        <button class="filter-btn active" data-filter="all" data-fr="Tous" data-ar="الكل">Tous</button>
+        <button class="filter-btn" data-filter="ophtalmo" data-fr="Ophtalmologie" data-ar="طب العيون">Ophtalmologie</button>
+        <button class="filter-btn" data-filter="orl" data-fr="ORL" data-ar="أنف وأذن وحنجرة">ORL</button>
+        <button class="filter-btn" data-filter="cmf" data-fr="Chirurgie" data-ar="الجراحة">Chirurgie</button>
+      </div>
+
+      <div class="doctors-grid" id="doctors-grid">
+        <!-- Doctor 1 -->
+        <article class="doctor-card reveal" data-specialty="ophtalmo">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500&q=80" alt="Dr. Karim Benali" loading="lazy" />
+            <span class="doctor-specialty-badge" style="background:var(--blue)" data-fr="Ophtalmologie" data-ar="طب العيون">Ophtalmologie</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dr. Karim Benali</h3>
+            <p class="doctor-role" data-fr="Chirurgien Ophtalmologiste" data-ar="جراح طب العيون">Chirurgien Ophtalmologiste</p>
+            <p class="doctor-exp">🎓 <span data-fr="18 ans d'expérience" data-ar="18 سنة خبرة">18 ans d'expérience</span></p>
+            <p class="doctor-desc" data-fr="Spécialisé en chirurgie laser LASIK et rétine. Formé en France et certifié par la Société Algérienne d'Ophtalmologie." data-ar="متخصص في جراحة الليزر LASIK والشبكية. تلقى تدريبه في فرنسا وحاصل على شهادة الجمعية الجزائرية لطب العيون.">Spécialisé en chirurgie laser LASIK et rétine. Formé en France et certifié par la Société Algérienne d'Ophtalmologie.</p>
+          </div>
+        </article>
+
+        <!-- Doctor 2 -->
+        <article class="doctor-card reveal" style="transition-delay:.1s" data-specialty="orl">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=80" alt="Dr. Amira Cherif" loading="lazy" />
+            <span class="doctor-specialty-badge" style="background:var(--orange)" data-fr="ORL" data-ar="أنف وأذن وحنجرة">ORL</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dr. Amira Cherif</h3>
+            <p class="doctor-role" data-fr="Spécialiste ORL" data-ar="أخصائية أنف وأذن وحنجرة">Spécialiste ORL</p>
+            <p class="doctor-exp">🎓 <span data-fr="12 ans d'expérience" data-ar="12 سنة خبرة">12 ans d'expérience</span></p>
+            <p class="doctor-desc" data-fr="Experte en chirurgie endoscopique des sinus et rhinologie. Membre de la Société Française d'ORL." data-ar="خبيرة في الجراحة التنظيرية للجيوب الأنفية وأمراض الأنف. عضو في الجمعية الفرنسية لأمراض الأنف والأذن والحنجرة.">Experte en chirurgie endoscopique des sinus et rhinologie. Membre de la Société Française d'ORL.</p>
+          </div>
+        </article>
+
+        <!-- Doctor 3 -->
+        <article class="doctor-card reveal" style="transition-delay:.2s" data-specialty="cmf">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80" alt="Dr. Mohamed Ouadah" loading="lazy" />
+            <span class="doctor-specialty-badge" style="background:var(--purple)" data-fr="Chirurgie" data-ar="الجراحة">Chirurgie</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dr. Mohamed Ouadah</h3>
+            <p class="doctor-role" data-fr="Chirurgien Maxillo-Facial" data-ar="جراح الوجه والفكين">Chirurgien Maxillo-Facial</p>
+            <p class="doctor-exp">🎓 <span data-fr="20 ans d'expérience" data-ar="20 سنة خبرة">20 ans d'expérience</span></p>
+            <p class="doctor-desc" data-fr="Pionnier de la chirurgie orthognathique en Algérie. Formé à Paris et Genève. Spécialiste en implantologie avancée." data-ar="رائد الجراحة التقويمية في الجزائر. تلقى تدريبه في باريس وجنيف. متخصص في زراعة الأسنان المتقدمة.">Pionnier de la chirurgie orthognathique en Algérie. Formé à Paris et Genève. Spécialiste en implantologie avancée.</p>
+          </div>
+        </article>
+
+        <!-- Doctor 4 (hidden initially) -->
+        <article class="doctor-card hidden" data-specialty="ophtalmo">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80" alt="Dr. Nadia Belmehdi" loading="lazy" />
+            <span class="doctor-specialty-badge" style="background:var(--blue)" data-fr="Ophtalmologie" data-ar="طب العيون">Ophtalmologie</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dr. Nadia Belmehdi</h3>
+            <p class="doctor-role" data-fr="Ophtalmologiste Pédiatrique" data-ar="أخصائية طب عيون الأطفال">Ophtalmologiste Pédiatrique</p>
+            <p class="doctor-exp">🎓 <span data-fr="10 ans d'expérience" data-ar="10 سنوات خبرة">10 ans d'expérience</span></p>
+            <p class="doctor-desc" data-fr="Spécialisée en ophtalmologie pédiatrique et strabisme. Approche douce et bienveillante pour les jeunes patients." data-ar="متخصصة في طب عيون الأطفال والحول. نهج لطيف ورعاية خاصة للمرضى الصغار.">Spécialisée en ophtalmologie pédiatrique et strabisme. Approche douce et bienveillante pour les jeunes patients.</p>
+          </div>
+        </article>
+
+        <!-- Doctor 5 (hidden initially) -->
+        <article class="doctor-card hidden" data-specialty="orl">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500&q=80" alt="Dr. Yacine Meziane" loading="lazy" />
+            <span class="doctor-specialty-badge" style="background:var(--orange)" data-fr="ORL" data-ar="أنف وأذن وحنجرة">ORL</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dr. Yacine Meziane</h3>
+            <p class="doctor-role" data-fr="Spécialiste ORL & Audiologie" data-ar="أخصائي أنف وأذن وحنجرة وقياس السمع">Spécialiste ORL & Audiologie</p>
+            <p class="doctor-exp">🎓 <span data-fr="14 ans d'expérience" data-ar="14 سنة خبرة">14 ans d'expérience</span></p>
+            <p class="doctor-desc" data-fr="Expert en audiologie et implants cochléaires. Traitement des surdités et vertiges. Chirurgie de l'oreille moyenne." data-ar="خبير في قياس السمع والقوقعة الصناعية. علاج الصمم والدوار. جراحة الأذن الوسطى.">Expert en audiologie et implants cochléaires. Traitement des surdités et vertiges. Chirurgie de l'oreille moyenne.</p>
+          </div>
+        </article>
+
+        <!-- Doctor 6 (hidden initially) -->
+        <article class="doctor-card hidden" data-specialty="cmf">
+          <div class="doctor-img-wrap">
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80" alt="Dr. Sara Hamidi" loading="lazy" />
+            <span class="doctor-specialty-badge" style="background:var(--purple)" data-fr="Chirurgie" data-ar="الجراحة">Chirurgie</span>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">Dr. Sara Hamidi</h3>
+            <p class="doctor-role" data-fr="Chirurgienne Esthétique Faciale" data-ar="جراحة تجميل الوجه">Chirurgienne Esthétique Faciale</p>
+            <p class="doctor-exp">🎓 <span data-fr="9 ans d'expérience" data-ar="9 سنوات خبرة">9 ans d'expérience</span></p>
+            <p class="doctor-desc" data-fr="Spécialisée en chirurgie esthétique et reconstructrice du visage. Rhinoplastie, lifting et rajeunissement facial." data-ar="متخصصة في جراحة تجميل وإعادة بناء الوجه. تجميل الأنف ورفع الوجه والشباب.">Spécialisée en chirurgie esthétique et reconstructrice du visage. Rhinoplastie, lifting et rajeunissement facial.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="load-more-btn" id="load-more-btn" data-fr="Voir plus de médecins" data-ar="عرض المزيد من الأطباء">Voir plus de médecins</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PARTNERS =================== -->
+<section id="partenaires" aria-labelledby="partners-title">
+  <div style="padding: 100px 0; background: var(--gray-light);">
+    <div class="container">
+      <header class="section-header reveal">
+        <p class="section-tag" data-fr="Partenaires" data-ar="الشركاء">Partenaires</p>
+        <h2 id="partners-title" class="section-title" data-fr="Conventions & Partenaires" data-ar="اتفاقيات وشركاء">Conventions & Partenaires</h2>
+        <div class="separator"></div>
+        <p class="section-desc" data-fr="Nous collaborons avec les meilleures institutions de santé et compagnies d'assurances." data-ar="نتعاون مع أفضل المؤسسات الصحية وشركات التأمين.">Nous collaborons avec les meilleures institutions de santé et compagnies d'assurances.</p>
+      </header>
+    </div>
+
+    <div class="partners-track-wrap reveal">
+      <div class="partners-track" aria-label="Liste des partenaires">
+        <!-- Duplicated for infinite scroll -->
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🏛️</div><div class="partner-name" data-fr="CNAS" data-ar="الصندوق الوطني">CNAS</div><div class="partner-type" data-fr="Sécurité Sociale" data-ar="الضمان الاجتماعي">Sécurité Sociale</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🛡️</div><div class="partner-name" data-fr="CASNOS" data-ar="صندوق المستقلين">CASNOS</div><div class="partner-type" data-fr="Travailleurs Non-Salariés" data-ar="غير الأجراء">Travailleurs Non-Salariés</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">💊</div><div class="partner-name" data-fr="Mutuelle" data-ar="التعاضدية">Mutuelle</div><div class="partner-type" data-fr="Assurance Complémentaire" data-ar="تأمين تكميلي">Assurance Complémentaire</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🏥</div><div class="partner-name" data-fr="Groupama" data-ar="جروباما">Groupama</div><div class="partner-type" data-fr="Assurance Santé" data-ar="تأمين صحي">Assurance Santé</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🌍</div><div class="partner-name" data-fr="OMS Algérie" data-ar="منظمة الصحة العالمية">OMS Algérie</div><div class="partner-type" data-fr="Organisation Mondiale" data-ar="منظمة دولية">Organisation Mondiale</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🏢</div><div class="partner-name" data-fr="Ministère Santé" data-ar="وزارة الصحة">Ministère Santé</div><div class="partner-type" data-fr="Convention Publique" data-ar="اتفاقية عامة">Convention Publique</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">⭐</div><div class="partner-name" data-fr="Alliance" data-ar="التحالف">Alliance</div><div class="partner-type" data-fr="Assurance Premium" data-ar="تأمين بريميوم">Assurance Premium</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🔬</div><div class="partner-name" data-fr="BioLabs" data-ar="المختبر الحيوي">BioLabs</div><div class="partner-type" data-fr="Laboratoire Partenaire" data-ar="مختبر شريك">Laboratoire Partenaire</div></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🏛️</div><div class="partner-name">CNAS</div><div class="partner-type" data-fr="Sécurité Sociale" data-ar="الضمان الاجتماعي">Sécurité Sociale</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🛡️</div><div class="partner-name">CASNOS</div><div class="partner-type" data-fr="Travailleurs Non-Salariés" data-ar="غير الأجراء">Travailleurs Non-Salariés</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">💊</div><div class="partner-name" data-fr="Mutuelle" data-ar="التعاضدية">Mutuelle</div><div class="partner-type" data-fr="Assurance Complémentaire" data-ar="تأمين تكميلي">Assurance Complémentaire</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🏥</div><div class="partner-name">Groupama</div><div class="partner-type" data-fr="Assurance Santé" data-ar="تأمين صحي">Assurance Santé</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🌍</div><div class="partner-name" data-fr="OMS Algérie" data-ar="منظمة الصحة العالمية">OMS Algérie</div><div class="partner-type" data-fr="Organisation Mondiale" data-ar="منظمة دولية">Organisation Mondiale</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🏢</div><div class="partner-name" data-fr="Ministère Santé" data-ar="وزارة الصحة">Ministère Santé</div><div class="partner-type" data-fr="Convention Publique" data-ar="اتفاقية عامة">Convention Publique</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">⭐</div><div class="partner-name" data-fr="Alliance" data-ar="التحالف">Alliance</div><div class="partner-type" data-fr="Assurance Premium" data-ar="تأمين بريميوم">Assurance Premium</div></div>
+        <div class="partner-card"><div class="partner-icon" aria-hidden="true">🔬</div><div class="partner-name" data-fr="BioLabs" data-ar="المختبر الحيوي">BioLabs</div><div class="partner-type" data-fr="Laboratoire Partenaire" data-ar="مختبر شريك">Laboratoire Partenaire</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== REVIEWS =================== -->
+<section id="avis" aria-labelledby="reviews-title">
+  <div class="container">
+    <header class="section-header reveal">
+      <p class="section-tag" style="color:var(--green)" data-fr="Témoignages" data-ar="شهادات المرضى">Témoignages</p>
+      <h2 id="reviews-title" class="section-title white" data-fr="Ce que disent nos patients" data-ar="ما يقوله مرضانا">Ce que disent nos patients</h2>
+      <div class="separator"></div>
+      <p class="section-desc white" data-fr="La satisfaction de nos patients est notre plus grande récompense." data-ar="رضا مرضانا هو أكبر مكافأة لنا.">La satisfaction de nos patients est notre plus grande récompense.</p>
+    </header>
+
+    <div class="reviews-carousel reveal">
+      <div class="reviews-track" id="reviews-track">
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 étoiles"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="review-text" data-fr='"Une expérience médicale remarquable. Le Dr. Benali m\'a opéré de la cataracte avec un professionnalisme absolu. Je vois maintenant parfaitement, comme si j\'avais 20 ans ! L\'équipe est attentionnée et l\'environnement très propre."' data-ar='"تجربة طبية رائعة. أجرى لي الدكتور بن علي عملية الساد باحترافية مطلقة. أرى الآن بشكل مثالي! الفريق متعاطف والبيئة نظيفة جداً."'>"Une expérience médicale remarquable. Le Dr. Benali m'a opéré de la cataracte avec un professionnalisme absolu. Je vois maintenant parfaitement, comme si j'avais 20 ans !"</p>
+          <div class="review-patient">
+            <div class="review-avatar-placeholder" aria-hidden="true">A</div>
+            <div>
+              <div class="review-name">Ahmed B.</div>
+              <div class="review-date" data-fr="Patient · Ophtalmologie" data-ar="مريض · طب العيون">Patient · Ophtalmologie</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 étoiles"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="review-text" data-fr='"J\'ai été opérée des sinus par le Dr. Cherif. L\'intervention était parfaite, sans douleur post-opératoire. Le personnel infirmier est très professionnel et bienveillant. Je recommande vivement cette clinique."' data-ar='"أجرت لي الدكتورة شريف عملية الجيوب الأنفية. كانت العملية مثالية بدون ألم بعد العملية. الطاقم التمريضي محترف ومتعاطف جداً. أوصي بهذه العيادة."'>"J'ai été opérée des sinus par le Dr. Cherif. L'intervention était parfaite, sans douleur post-opératoire. Le personnel infirmier est très professionnel et bienveillant."</p>
+          <div class="review-patient">
+            <div class="review-avatar-placeholder" aria-hidden="true" style="background:linear-gradient(135deg,var(--orange),var(--coral))">F</div>
+            <div>
+              <div class="review-name">Fatima K.</div>
+              <div class="review-date" data-fr="Patiente · ORL" data-ar="مريضة · أنف وأذن وحنجرة">Patiente · ORL</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 étoiles"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="review-text" data-fr='"Le Dr. Ouadah a réalisé ma chirurgie orthognathique avec une précision exceptionnelle. Le résultat est magnifique. La clinique a un équipement ultra-moderne et le suivi post-opératoire est exemplaire."' data-ar='"أجرى الدكتور وداح جراحتي التقويمية بدقة استثنائية. النتيجة رائعة. تمتلك العيادة معدات حديثة للغاية والمتابعة بعد الجراحة مثالية."'>"Le Dr. Ouadah a réalisé ma chirurgie orthognathique avec une précision exceptionnelle. Le résultat est magnifique. La clinique a un équipement ultra-moderne."</p>
+          <div class="review-patient">
+            <div class="review-avatar-placeholder" aria-hidden="true" style="background:linear-gradient(135deg,var(--purple),var(--blue))">Y</div>
+            <div>
+              <div class="review-name">Youcef M.</div>
+              <div class="review-date" data-fr="Patient · Chirurgie" data-ar="مريض · الجراحة">Patient · Chirurgie</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 étoiles"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="review-text" data-fr='"Clinique de très haut standing. J\'ai eu une chirurgie LASIK et le résultat dépasse mes attentes. Plus besoin de lunettes ! L\'accueil est chaleureux et on se sent vraiment pris en charge."' data-ar='"عيادة فاخرة للغاية. أجريت جراحة LASIK والنتيجة تفوق توقعاتي. لا حاجة للنظارات بعد الآن! الاستقبال دافئ والرعاية ممتازة."'>"Clinique de très haut standing. J'ai eu une chirurgie LASIK et le résultat dépasse mes attentes. Plus besoin de lunettes ! L'accueil est chaleureux."</p>
+          <div class="review-patient">
+            <div class="review-avatar-placeholder" aria-hidden="true" style="background:linear-gradient(135deg,var(--green),var(--blue))">S</div>
+            <div>
+              <div class="review-name">Sonia R.</div>
+              <div class="review-date" data-fr="Patiente · Ophtalmologie" data-ar="مريضة · طب العيون">Patiente · Ophtalmologie</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 étoiles"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+          <p class="review-text" data-fr='"Mon fils a été opéré des amygdales, l\'équipe a été incroyablement douce et rassurante. L\'enfant était à l\'aise du début à la fin. Les infirmières sont aux petits soins. Merci infiniment."' data-ar='"أُجريت لابني عملية اللوزتين، كان الفريق لطيفاً ومطمئناً بشكل لا يصدق. كان الطفل مرتاحاً من البداية للنهاية. الممرضات يقدمن رعاية رائعة. شكراً جزيلاً."'>"Mon fils a été opéré des amygdales, l'équipe a été incroyablement douce et rassurante. L'enfant était à l'aise du début à la fin. Les infirmières sont aux petits soins."</p>
+          <div class="review-patient">
+            <div class="review-avatar-placeholder" aria-hidden="true" style="background:linear-gradient(135deg,var(--coral),var(--orange))">N</div>
+            <div>
+              <div class="review-name">Nassira T.</div>
+              <div class="review-date" data-fr="Mère de patient · ORL" data-ar="أم مريض · أنف وأذن وحنجرة">Mère de patient · ORL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prev-review" aria-label="Avis précédent">‹</button>
+      <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Navigation des avis">
+        <div class="carousel-dot active" role="tab" aria-selected="true"></div>
+        <div class="carousel-dot" role="tab" aria-selected="false"></div>
+        <div class="carousel-dot" role="tab" aria-selected="false"></div>
+      </div>
+      <button class="carousel-btn" id="next-review" aria-label="Avis suivant">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FAQ =================== -->
+<section id="faq" aria-labelledby="faq-title">
+  <div style="padding: 100px 0; background: var(--white);">
+    <div class="container">
+      <header class="section-header reveal">
+        <p class="section-tag" data-fr="Questions fréquentes" data-ar="أسئلة شائعة">Questions fréquentes</p>
+        <h2 id="faq-title" class="section-title" data-fr="Tout savoir sur la clinique" data-ar="كل ما تحتاج معرفته عن العيادة">Tout savoir sur la clinique</h2>
+        <div class="separator"></div>
+      </header>
+
+      <div class="faq-list reveal" role="list">
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" onkeypress="if(event.key==='Enter') toggleFaq(this)">
+            <span class="faq-question-text" data-fr="Comment prendre rendez-vous ?" data-ar="كيف أحجز موعداً؟">Comment prendre rendez-vous ?</span>
+            <div class="faq-icon" aria-hidden="true">+</div>
+          </div>
+          <div class="faq-answer">
+            <p data-fr="Vous pouvez prendre rendez-vous en nous appelant directement, en envoyant un message WhatsApp ou en vous présentant à notre accueil. Nous sommes disponibles du Dimanche au Samedi de 09h00 à 17h00." data-ar="يمكنك حجز موعد عن طريق الاتصال المباشر بنا، أو إرسال رسالة واتساب، أو زيارة مكتب الاستقبال. نحن متاحون من الأحد إلى السبت من 09:00 إلى 17:00.">Vous pouvez prendre rendez-vous en nous appelant directement, en envoyant un message WhatsApp ou en vous présentant à notre accueil. Nous sommes disponibles du Dimanche au Samedi de 09h00 à 17h00.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" onkeypress="if(event.key==='Enter') toggleFaq(this)">
+            <span class="faq-question-text" data-fr="Quels sont vos horaires d'ouverture ?" data-ar="ما هي ساعات عملكم؟">Quels sont vos horaires d'ouverture ?</span>
+            <div class="faq-icon" aria-hidden="true">+</div>
+          </div>
+          <div class="faq-answer">
+            <p data-fr="Dimanche → Jeudi : 09h00 - 17h00 | Vendredi : 07h30 - 12h00 | Samedi : 09h00 - 17h00. Pour les urgences, nous disposons d'une ligne de garde disponible 24h/24." data-ar="الأحد → الخميس: 09:00 - 17:00 | الجمعة: 07:30 - 12:00 | السبت: 09:00 - 17:00. للحالات الطارئة، لدينا خط مناوبة متاح على مدار الساعة.">Dimanche → Jeudi : 09h00 - 17h00 | Vendredi : 07h30 - 12h00 | Samedi : 09h00 - 17h00. Pour les urgences, nous disposons d'une ligne de garde disponible 24h/24.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" onkeypress="if(event.key==='Enter') toggleFaq(this)">
+            <span class="faq-question-text" data-fr="Acceptez-vous les urgences médicales ?" data-ar="هل تقبلون حالات الطوارئ الطبية؟">Acceptez-vous les urgences médicales ?</span>
+            <div class="faq-icon" aria-hidden="true">+</div>
+          </div>
+          <div class="faq-answer">
+            <p data-fr="Oui, nous prenons en charge les urgences ophtalmologiques, ORL et maxillo-faciales. Notre équipe médicale est disponible pour les cas urgents. Contactez-nous immédiatement au numéro d'urgence disponible sur notre page de contact." data-ar="نعم، نتعامل مع حالات طوارئ طب العيون والأنف والأذن والحنجرة وجراحة الوجه والفكين. فريقنا الطبي متاح للحالات الطارئة. تواصل معنا فوراً على رقم الطوارئ المتاح في صفحة الاتصال.">Oui, nous prenons en charge les urgences ophtalmologiques, ORL et maxillo-faciales. Notre équipe médicale est disponible pour les cas urgents. Contactez-nous immédiatement au numéro d'urgence disponible sur notre page de contact.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" onkeypress="if(event.key==='Enter') toggleFaq(this)">
+            <span class="faq-question-text" data-fr="Quels services proposez-vous exactement ?" data-ar="ما الخدمات التي تقدمونها بالضبط؟">Quels services proposez-vous exactement ?</span>
+            <div class="faq-icon" aria-hidden="true">+</div>
+          </div>
+          <div class="faq-answer">
+            <p data-fr="Nous proposons une gamme complète de soins en ophtalmologie (LASIK, cataracte, glaucome, rétine), ORL (chirurgie endoscopique, audiologie, amygdales) et chirurgie maxillo-faciale (orthognathique, implantologie, reconstructrice). Consultez notre section Services pour plus de détails." data-ar="نقدم مجموعة كاملة من الرعاية في طب العيون (LASIK، الساد، الجلوكوما، الشبكية)، الأنف والأذن والحنجرة (جراحة بالمنظار، قياس السمع، اللوزتين) وجراحة الوجه والفكين (التقويمية، زراعة الأسنان، إعادة البناء). راجع قسم الخدمات لمزيد من التفاصيل.">Nous proposons une gamme complète de soins en ophtalmologie (LASIK, cataracte, glaucome, rétine), ORL (chirurgie endoscopique, audiologie, amygdales) et chirurgie maxillo-faciale (orthognathique, implantologie, reconstructrice).</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" onkeypress="if(event.key==='Enter') toggleFaq(this)">
+            <span class="faq-question-text" data-fr="Où se trouve la clinique ?" data-ar="أين تقع العيادة؟">Où se trouve la clinique ?</span>
+            <div class="faq-icon" aria-hidden="true">+</div>
+          </div>
+          <div class="faq-answer">
+            <p data-fr="La Clinique Elkarania est située à Hay Guezzou, derrière l'hôpital des Sœurs Bedj, Chlef, Algérie. Un parking est disponible sur place. Retrouvez-nous facilement via Google Maps en cherchant 'Clinique Elkarania Chlef'." data-ar="تقع عيادة الكرانية في حي قزو، خلف مستشفى أخوات بدج، الشلف، الجزائر. يتوفر موقف للسيارات في المكان. يمكنك إيجادنا بسهولة عبر خرائط Google بالبحث عن 'عيادة الكرانية الشلف'.">La Clinique Elkarania est située à Hay Guezzou, derrière l'hôpital des Sœurs Bedj, Chlef, Algérie. Un parking est disponible sur place.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" tabindex="0" aria-expanded="false" onkeypress="if(event.key==='Enter') toggleFaq(this)">
+            <span class="faq-question-text" data-fr="Acceptez-vous les conventions avec les assurances ?" data-ar="هل تقبلون الاتفاقيات مع شركات التأمين؟">Acceptez-vous les conventions avec les assurances ?</span>
+            <div class="faq-icon" aria-hidden="true">+</div>
+          </div>
+          <div class="faq-answer">
+            <p data-fr="Oui, nous sommes conventionnés avec la CNAS, la CASNOS et plusieurs mutuelles complémentaires. Renseignez-vous auprès de notre service d'accueil pour connaître la liste complète de nos partenaires assureurs." data-ar="نعم، نحن مرتبطون باتفاقيات مع CNAS وCASNOS وعدة شركات تأمين تكميلية. استفسر من خدمة الاستقبال لدينا للحصول على القائمة الكاملة لشركاء التأمين.">Oui, nous sommes conventionnés avec la CNAS, la CASNOS et plusieurs mutuelles complémentaires. Renseignez-vous auprès de notre service d'accueil pour connaître la liste complète de nos partenaires assureurs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CONTACT =================== -->
+<section id="contact" aria-labelledby="contact-title">
+  <div style="padding: 100px 0; background: var(--gray-light);">
+    <div class="container">
+      <header class="section-header reveal">
+        <p class="section-tag" data-fr="Contactez-nous" data-ar="تواصل معنا">Contactez-nous</p>
+        <h2 id="contact-title" class="section-title" data-fr="Nous sommes là pour vous" data-ar="نحن هنا من أجلك">Nous sommes là pour vous</h2>
+        <div class="separator"></div>
+        <p class="section-desc" data-fr="Prenez rendez-vous ou posez-nous vos questions. Notre équipe vous répond avec plaisir." data-ar="احجز موعدك أو اطرح أسئلتك. فريقنا يجيبك بكل سرور.">Prenez rendez-vous ou posez-nous vos questions. Notre équipe vous répond avec plaisir.</p>
+      </header>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-cards">
+            <a href="tel:+213XX000000" class="contact-card phone reveal" aria-label="Appeler la clinique">
+              <span class="contact-card-icon" aria-hidden="true">📞</span>
+              <div class="contact-card-label" data-fr="Téléphone" data-ar="الهاتف">Téléphone</div>
+              <div class="contact-card-value">+213 (0) XX XX XX XX</div>
+            </a>
+
+            <a href="https://wa.me/213XX000000" target="_blank" rel="noopener noreferrer" class="contact-card whatsapp reveal" style="transition-delay:.1s" aria-label="WhatsApp">
+              <span class="contact-card-icon" aria-hidden="true">💬</span>
+              <div class="contact-card-label">WhatsApp</div>
+              <div class="contact-card-value">+213 (0) XX XX XX XX</div>
+            </a>
+
+            <a href="mailto:contact@clinique-elkarania.dz" class="contact-card email reveal" style="transition-delay:.2s" aria-label="Envoyer un email">
+              <span class="contact-card-icon" aria-hidden="true">✉️</span>
+              <div class="contact-card-label" data-fr="Email" data-ar="البريد الإلكتروني">Email</div>
+              <div class="contact-card-value">contact@clinique-elkarania.dz</div>
+            </a>
+
+            <div class="contact-card hours reveal" style="transition-delay:.3s">
+              <span class="contact-card-icon" aria-hidden="true">⏰</span>
+              <div class="contact-card-label" data-fr="Horaires" data-ar="ساعات العمل">Horaires</div>
+              <div class="hours-list">
+                <div class="hours-row">
+                  <span class="day" data-fr="Dim – Jeu" data-ar="الأحد – الخميس">Dim – Jeu</span>
+                  <span class="time">09:00 – 17:00</span>
+                </div>
+                <div class="hours-row">
+                  <span class="day" data-fr="Vendredi" data-ar="الجمعة">Vendredi</span>
+                  <span class="time">07:30 – 12:00</span>
+                </div>
+                <div class="hours-row">
+                  <span class="day" data-fr="Samedi" data-ar="السبت">Samedi</span>
+                  <span class="time">09:00 – 17:00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-card address reveal" style="transition-delay:.4s">
+              <span class="contact-card-icon" aria-hidden="true">📍</span>
+              <div class="contact-card-label" data-fr="Adresse" data-ar="العنوان">Adresse</div>
+              <div class="contact-card-value" data-fr="Hay Guezzou, derrière l'hôpital des Sœurs Bedj, Chlef, Algérie" data-ar="حي قزو، خلف مستشفى أخوات بدج، الشلف، الجزائر">Hay Guezzou, derrière l'hôpital des Sœurs Bedj, Chlef, Algérie</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map reveal" style="transition-delay:.2s">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=1.28,36.15,1.36,36.22&layer=mapnik&marker=36.1778,1.3323"
+            title="Localisation de la Clinique Elkarania à Chlef"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon" aria-hidden="true">CE</div>
+          <div>
+            <div class="footer-logo-name" data-fr="Clinique Elkarania" data-ar="عيادة الكرانية">Clinique Elkarania</div>
+            <div class="footer-logo-sub" data-fr="Ophtalmologie · ORL · CMF" data-ar="طب العيون · أنف أذن · جراحة الوجه">Ophtalmologie · ORL · CMF</div>
+          </div>
+        </div>
+        <p class="footer-brand-desc" data-fr="Clinique spécialisée en ophtalmologie, ORL et chirurgie maxillo-faciale à Chlef. Excellence médicale, technologie de pointe, soins humanisés." data-ar="عيادة متخصصة في طب العيون والأنف والأذن والحنجرة وجراحة الوجه والفكين بالشلف. التميز الطبي، التكنولوجيا المتقدمة، الرعاية الإنسانية.">
+          Clinique spécialisée en ophtalmologie, ORL et chirurgie maxillo-faciale à Chlef. Excellence médicale, technologie de pointe, soins humanisés.
+        </p>
+        <div class="footer-social" aria-label="Réseaux sociaux">
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title" data-fr="Navigation" data-ar="التنقل">Navigation</p>
+        <ul class="footer-links" role="list">
+          <li><a href="#accueil" class="footer-link" data-fr="Accueil" data-ar="الرئيسية">Accueil</a></li>
+          <li><a href="#about" class="footer-link" data-fr="À propos" data-ar="حول العيادة">À propos</a></li>
+          <li><a href="#services" class="footer-link" data-fr="Nos Services" data-ar="خدماتنا">Nos Services</a></li>
+          <li><a href="#medecins" class="footer-link" data-fr="Nos Médecins" data-ar="أطباؤنا">Nos Médecins</a></li>
+          <li><a href="#partenaires" class="footer-link" data-fr="Partenaires" data-ar="الشركاء">Partenaires</a></li>
+          <li><a href="#faq" class="footer-link">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title" data-fr="Spécialités" data-ar="التخصصات">Spécialités</p>
+        <ul class="footer-links" role="list">
+          <li><a href="#services" class="footer-link" data-fr="Ophtalmologie" data-ar="طب العيون">Ophtalmologie</a></li>
+          <li><a href="#services" class="footer-link" data-fr="ORL" data-ar="أنف وأذن وحنجرة">ORL</a></li>
+          <li><a href="#services" class="footer-link" data-fr="Chirurgie Maxillo-Faciale" data-ar="جراحة الوجه والفكين">Chirurgie Maxillo-Faciale</a></li>
+          <li><a href="#services" class="footer-link" data-fr="Chirurgie Laser" data-ar="جراحة الليزر">Chirurgie Laser</a></li>
+          <li><a href="#services" class="footer-link" data-fr="Implantologie" data-ar="زراعة الأسنان">Implantologie</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title" data-fr="Contact" data-ar="اتصل بنا">Contact</p>
+        <div class="footer-contact-item">
+          <span aria-hidden="true">📞</span>
+          <a href="tel:+213XX000000">+213 (0) XX XX XX XX</a>
+        </div>
+        <div class="footer-contact-item">
+          <span aria-hidden="true">✉️</span>
+          <a href="mailto:contact@clinique-elkarania.dz">contact@clinique-elkarania.dz</a>
+        </div>
+        <div class="footer-contact-item">
+          <span aria-hidden="true">📍</span>
+          <p data-fr="Hay Guezzou, Chlef, Algérie" data-ar="حي قزو، الشلف، الجزائر">Hay Guezzou, Chlef, Algérie</p>
+        </div>
+        <div class="footer-contact-item">
+          <span aria-hidden="true">⏰</span>
+          <p data-fr="Dim–Jeu: 09h–17h | Sam: 09h–17h" data-ar="الأحد-الخميس: 09-17 | السبت: 09-17">Dim–Jeu: 09h–17h | Sam: 09h–17h</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy" data-fr='© 2025 <span>Clinique Elkarania</span>. Tous droits réservés.' data-ar='© 2025 <span>عيادة الكرانية</span>. جميع الحقوق محفوظة.'>© 2025 <span>Clinique Elkarania</span>. Tous droits réservés.</p>
+      <p class="footer-copy" data-fr="Chlef, Algérie · Excellence Médicale" data-ar="الشلف، الجزائر · التميز الطبي">Chlef, Algérie · Excellence Médicale</p>
+    </div>
+  </div>
+</footer>
+
+<!-- =================== FLOATING BUTTONS =================== -->
+<div class="floating-btns" role="complementary" aria-label="Boutons d'action rapide">
+  <a href="https://wa.me/213XX000000" target="_blank" rel="noopener noreferrer" class="float-btn float-whatsapp" aria-label="WhatsApp" title="WhatsApp">💬</a>
+  <a href="tel:+213XX000000" class="float-btn float-phone" aria-label="Appeler" title="Appeler">📞</a>
+  <button class="float-btn float-top" id="back-to-top" aria-label="Retour en haut" title="Retour en haut" onclick="scrollToTop()">↑</button>
+</div>
+
+<!-- =================== JAVASCRIPT =================== -->
+<script>
+/* =============================================
+   PAGE LOADER
+============================================= */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('page-loader');
+    loader.classList.add('hidden');
+    document.body.style.overflow = '';
+  }, 2200);
+});
+document.body.style.overflow = 'hidden';
+
+/* =============================================
+   PARTICLES CANVAS
+============================================= */
+(function initParticles() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = ['#4CAF50', '#C9A84C', '#42A5F5'];
+  const COUNT = 55;
+
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({
+      x: Math.random() * (typeof W !== 'undefined' ? W : 1200),
+      y: Math.random() * (typeof H !== 'undefined' ? H : 800),
+      r: Math.random() * 2 + 0.5,
+      dx: (Math.random() - 0.5) * 0.35,
+      dy: (Math.random() - 0.5) * 0.35,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      alpha: Math.random() * 0.5 + 0.15
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      if (p.x < 0 || p.x > W) p.dx *= -1;
+      if (p.y < 0 || p.y > H) p.dy *= -1;
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* =============================================
+   NAVBAR SCROLL & ACTIVE
+============================================= */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('back-to-top').classList.toggle('show', window.scrollY > 400);
+});
+
+/* Active nav on scroll */
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section[id], div[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('#accueil, #about, #services, #technologie, #medecins, #partenaires, #avis, #faq, #contact').forEach(sec => {
+    if (sec && window.scrollY >= sec.offsetTop - 180) current = sec.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+});
+
+/* =============================================
+   HAMBURGER MENU
+============================================= */
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = hamburger.classList.toggle('open');
+  mobileNav.style.display = isOpen ? 'flex' : 'none';
+  setTimeout(() => mobileNav.classList.toggle('open', isOpen), 10);
+  hamburger.setAttribute('aria-expanded', isOpen);
+  mobileNav.setAttribute('aria-hidden', !isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+mobileNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+    setTimeout(() => mobileNav.style.display = 'none', 400);
+    hamburger.setAttribute('aria-expanded', false);
+    document.body.style.overflow = '';
+  });
+});
+
+/* =============================================
+   LANGUAGE SWITCHER
+============================================= */
+let currentLang = 'fr';
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.body.classList.toggle('lang-ar', lang === 'ar');
+
+  // Translate all elements with data-fr / data-ar
+  document.querySelectorAll('[data-fr][data-ar]').forEach(el => {
+    const text = el.getAttribute('data-' + lang);
+    if (!text) return;
+    // Check if text contains HTML
+    if (text.includes('<')) {
+      el.innerHTML = text;
+    } else {
+      el.textContent = text;
+    }
+  });
+
+  // Update lang buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+    btn.setAttribute('aria-pressed', btn.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+});
+
+/* =============================================
+   SCROLL REVEAL
+============================================= */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Start counters when visible
+      entry.target.querySelectorAll('.counter').forEach(startCounter);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+/* =============================================
+   ANIMATED COUNTERS
+============================================= */
+const countedEls = new Set();
+
+function startCounter(el) {
+  if (countedEls.has(el)) return;
+  countedEls.add(el);
+  const target = +el.dataset.target;
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current);
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+
+// Also observe counters directly
+document.querySelectorAll('.counter').forEach(el => {
+  const io = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) startCounter(el);
+  }, { threshold: 0.5 });
+  io.observe(el);
+});
+
+/* =============================================
+   SERVICE MODALS
+============================================= */
+function openModal(id) {
+  const modal = document.getElementById('modal-' + id);
+  if (!modal) return;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // Re-apply language
+  setLanguage(currentLang);
+}
+
+function closeModal(id) {
+  const modal = document.getElementById('modal-' + id);
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) {
+      const id = overlay.id.replace('modal-', '');
+      closeModal(id);
+    }
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+
+/* =============================================
+   DOCTORS FILTER
+============================================= */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const doctorCards = document.querySelectorAll('.doctor-card');
+const loadMoreBtn = document.getElementById('load-more-btn');
+let showingAll = false;
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+
+    doctorCards.forEach(card => {
+      const specialty = card.dataset.specialty;
+      const match = filter === 'all' || specialty === filter;
+      card.classList.toggle('hidden', !match);
+    });
+
+    // Show only first 3 visible after filter
+    let visibleCount = 0;
+    doctorCards.forEach(card => {
+      if (!card.classList.contains('hidden')) {
+        visibleCount++;
+        if (visibleCount > 3 && !showingAll) {
+          card.classList.add('hidden');
+        }
+      }
+    });
+    loadMoreBtn.style.display = visibleCount <= 3 ? 'none' : '';
+  });
+});
+
+// Initially hide extra cards
+let count = 0;
+doctorCards.forEach(card => {
+  count++;
+  if (count > 3) card.classList.add('hidden');
+});
+
+loadMoreBtn.addEventListener('click', () => {
+  showingAll = true;
+  doctorCards.forEach(card => {
+    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+    if (activeFilter === 'all' || card.dataset.specialty === activeFilter) {
+      card.classList.remove('hidden');
+    }
+  });
+  loadMoreBtn.style.display = 'none';
+});
+
+/* =============================================
+   REVIEWS CAROUSEL
+============================================= */
+let currentSlide = 0;
+const track = document.getElementById('reviews-track');
+const dots = document.querySelectorAll('.carousel-dot');
+let slidesToShow = 3;
+let totalSlides;
+let autoplayTimer;
+
+function getSlides() {
+  slidesToShow = window.innerWidth <= 768 ? 1 : window.innerWidth <= 1024 ? 2 : 3;
+  return document.querySelectorAll('.review-card').length;
+}
+
+function goToSlide(index) {
+  totalSlides = getSlides();
+  const maxSlide = totalSlides - slidesToShow;
+  currentSlide = Math.max(0, Math.min(index, maxSlide));
+  const cardWidth = track.querySelector('.review-card').offsetWidth + 24;
+  track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+  dots.forEach((d, i) => {
+    d.classList.toggle('active', i === currentSlide);
+    d.setAttribute('aria-selected', i === currentSlide);
+  });
+}
+
+document.getElementById('prev-review').addEventListener('click', () => {
+  goToSlide(currentSlide - 1);
+  resetAutoplay();
+});
+document.getElementById('next-review').addEventListener('click', () => {
+  goToSlide(currentSlide + 1);
+  resetAutoplay();
+});
+dots.forEach((dot, i) => dot.addEventListener('click', () => {
+  goToSlide(i);
+  resetAutoplay();
+}));
+
+function startAutoplay() {
+  autoplayTimer = setInterval(() => {
+    totalSlides = getSlides();
+    const maxSlide = totalSlides - slidesToShow;
+    currentSlide = currentSlide >= maxSlide ? 0 : currentSlide + 1;
+    goToSlide(currentSlide);
+  }, 4500);
+}
+
+function resetAutoplay() {
+  clearInterval(autoplayTimer);
+  startAutoplay();
+}
+
+window.addEventListener('resize', () => goToSlide(0));
+startAutoplay();
+
+/* =============================================
+   FAQ ACCORDION
+============================================= */
+function toggleFaq(questionEl) {
+  const item = questionEl.parentElement;
+  const isOpen = item.classList.contains('open');
+
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+  });
+
+  // Open clicked if was closed
+  if (!isOpen) {
+    item.classList.add('open');
+    questionEl.setAttribute('aria-expanded', 'true');
+  }
+}
+
+/* =============================================
+   BACK TO TOP
+============================================= */
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =============================================
+   SMOOTH SCROLL FOR NAV LINKS
+============================================= */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+/* =============================================
+   LAZY LOAD IMAGES
+============================================= */
+if ('loading' in HTMLImageElement.prototype) {
+  // Browser handles natively
+} else {
+  const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+  const imageObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        img.src = img.dataset.src || img.src;
+        imageObserver.unobserve(img);
+      }
+    });
+  });
+  lazyImages.forEach(img => imageObserver.observe(img));
+}
+
+/* =============================================
+   GLOW HOVER MOUSE TRACKING
+============================================= */
+document.querySelectorAll('.glow-hover').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty('--glow-x', x + 'px');
+    el.style.setProperty('--glow-y', y + 'px');
+  });
+});
+
+</script>
+
+</body>
+</html>
